@@ -1079,5 +1079,21 @@ var RADNO_VREME = {
 })();
 </script>
 <script src="js/site.js"></script>
+<script>
+/* Telefon: hero tacno do dna ekrana (meri stvarnu visinu ekrana i headera) */
+(function(){
+  var mq=window.matchMedia('(max-width:900px)');
+  function fit(){
+    var h=document.getElementById('hero'),hd=document.querySelector('header');
+    if(!h)return;
+    if(!mq.matches){h.style.height='';return;}
+    var vh=window.innerHeight;
+    var top=hd?hd.getBoundingClientRect().height:64;
+    h.style.height=(vh-top)+'px';
+  }
+  fit();window.addEventListener('load',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,300);});
+  var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;fit();}});
+})();
+</script>
 </body>
 </html>
