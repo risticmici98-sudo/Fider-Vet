@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veterinar – Fider Vet Bor</title>
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Oswald-Medium-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Oswald-Medium-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Poppins';font-weight:600;src:url('fonts/Poppins-SemiBold.ttf')}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-Bold.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#D10000;--dark:#1C1B19;--peach:#F7C9A3;--cream:#F8E7D8;--cream2:#F5EFE8;--ink:#161514;--hh:clamp(56px,9vh,84px)}
+html{background:var(--peach);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--peach);font-family:'Poppins','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);overflow-x:hidden}
+.osw{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+
+/* HEADER */
+.hd{position:sticky;top:0;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3.6vw,50px);
+  background:var(--cream2);border-bottom:1px solid rgba(22,21,20,.12);box-shadow:0 6px 18px rgba(120,50,0,.10)}
+.logo{height:calc(var(--hh) - 18px);max-height:64px;width:auto;display:block}
+nav{display:flex;gap:clamp(18px,2.8vw,40px)}
+nav a{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
+nav a:hover{color:var(--red)}
+nav a.on{color:var(--red)}
+.call{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:999px;padding:clamp(9px,1.6vh,14px) 28px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.call svg{width:16px;height:16px;fill:#fff}
+.burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:40px;height:40px;padding:9px;border:0;background:transparent;cursor:pointer;flex:none}
+.burger span{display:block;width:100%;height:3px;border-radius:3px;background:var(--red);transition:transform .25s ease,opacity .2s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hdright{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px)}
+.langsw{display:inline-flex;border:1.5px solid var(--red);border-radius:999px;overflow:hidden;flex:none}
+.langsw .lng{border:0;background:transparent;color:var(--red);font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;line-height:1;padding:7px 12px;cursor:pointer;transition:background .2s,color .2s}
+.langsw .lng[aria-pressed="true"]{background:var(--red);color:#fff}
+.drawer-ov{position:fixed;inset:0;background:rgba(20,15,10,.5);opacity:0;visibility:hidden;transition:opacity .28s ease;z-index:45}
+.drawer-ov.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;left:0;width:80%;max-width:320px;height:100%;height:100dvh;background:var(--cream2);box-shadow:4px 0 34px rgba(120,50,0,.28);z-index:48;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:calc(var(--hh) + 14px) 26px 30px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer.open{transform:none}
+.drawer a{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:22px;color:var(--ink);text-decoration:none;padding:15px 2px;border-bottom:1px solid rgba(22,21,20,.1)}
+.drawer a:last-child{border-bottom:0}
+.drawer a:hover,.drawer a.on{color:var(--red)}
+body.nav-open{overflow:hidden}
+@media (min-width:901px){.drawer,.drawer-ov{display:none}}
+.callwrap{position:relative}
+.callmenu{position:absolute;right:0;top:calc(100% + 12px);width:360px;background:var(--cream);border-radius:22px;padding:10px 12px;box-shadow:0 18px 40px rgba(120,50,0,.22);z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.callmenu.open{opacity:1;visibility:visible;transform:none}
+.callmenu::before{content:'';position:absolute;right:38px;top:-7px;width:14px;height:14px;background:var(--cream);transform:rotate(45deg);border-radius:3px}
+.callgrp{padding:10px 12px}
+.callgrp+.callgrp{border-top:1px solid rgba(209,0,0,.15)}
+.callgrp .lbl{font-size:13.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.callgrp a{display:block;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;padding:3px 0;letter-spacing:.3px}
+.callgrp a:hover,.callgrp a:focus-visible{color:var(--red)}
+.callgrp a .pn{display:block;font-size:11px;font-weight:600;letter-spacing:.4px;color:#6b5a4c;line-height:1.1;margin-bottom:1px}
+.callgrp .lblrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap;margin-bottom:4px}
+.callgrp .lblrow .lbl{margin-bottom:0;flex:none}
+.callgrp .note{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;line-height:1.2;padding:4px 9px;border-radius:999px;white-space:nowrap}
+
+/* SEKCIJE */
+.sec{position:relative;padding:clamp(56px,7vw,96px) clamp(20px,5vw,60px)}
+.sec.cr{background:var(--cream2)}
+.sec.pc{background:var(--peach)}
+.wrap{max-width:1160px;margin:0 auto}
+.sec h3{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:clamp(28px,3.3vw,42px);line-height:1.1;margin-bottom:18px}
+
+/* VRH STRANICE */
+.vtop{padding-top:40px;padding-bottom:0}
+.vtitle{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:clamp(48px,6vw,80px);line-height:1;margin:0}
+.vsub{font-weight:600;font-size:clamp(17px,2.2vw,24px);line-height:1.3;margin-top:14px;color:#4a3f36;max-width:760px}
+
+/* USLUGE (naizmenično levo/desno) */
+.vservices{padding-top:32px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.svc:first-of-type{margin-top:0}
+.svc-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;display:block;box-shadow:0 14px 34px rgba(120,50,0,.18)}
+.svc:first-of-type .svc-img img{max-height:55vh}
+.svc:nth-of-type(even) .svc-img{order:2}
+.svc-nm{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:clamp(28px,3.4vw,46px);line-height:1.05;margin:0 0 16px}
+.svc-list{list-style:none;margin:0 0 24px}
+.svc-list li{position:relative;padding-left:34px;margin:11px 0;font-weight:600;font-size:clamp(16px,1.3vw,18px);line-height:1.4}
+.svc-list li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;background-color:var(--red);-webkit-mask:url('img/sapa.svg') center/contain no-repeat;mask:url('img/sapa.svg') center/contain no-repeat}
+
+/* DUGMAD + „Pozovite nas" meni */
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:230px;box-sizing:border-box;border-radius:999px;padding:15px 26px;font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;border:2px solid var(--red);transition:background .2s,color .2s}
+.vbtn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.vbtn-solid{background:var(--red);color:#fff}
+.vbtn-solid:hover,.vbtn-solid:focus-visible{background:#b00000}
+.vbtn-line{background:var(--cream);color:var(--red)}
+.vbtn-line:hover,.vbtn-line:focus-visible{background:#fff}
+.pozwrap{position:relative;display:inline-flex}
+.pozmenu{position:absolute;left:0;top:calc(100% + 8px);width:230px;background:var(--cream);border-radius:18px;padding:10px 16px;box-shadow:0 18px 40px rgba(120,50,0,.22);z-index:40;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.pozmenu.open{opacity:1;visibility:visible;transform:none}
+.pozmenu::before{content:'';position:absolute;left:28px;top:-7px;width:14px;height:14px;background:var(--cream);transform:rotate(45deg);border-radius:3px}
+.pozmenu a{display:block;font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;padding:4px 0;letter-spacing:.3px}
+.pozmenu a:hover,.pozmenu a:focus-visible{color:var(--red)}
+.pozmenu a .pn{display:block;font-size:11px;font-weight:600;letter-spacing:.4px;color:#6b5a4c;line-height:1.1;margin-bottom:1px}
+
+/* PRE/POSLE slajderi */
+.kam{margin-top:clamp(10px,2vw,20px)}
+.ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ba{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#DCCFC1;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;outline:none;box-shadow:0 0 0 1px rgba(22,21,20,.08)}
+.ba:focus-visible{box-shadow:0 0 0 3px var(--red)}
+.ba-side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ba-side.posle{background:linear-gradient(135deg,#E9DFD3,#DDD0C2)}
+.ba-side.pre{background:repeating-linear-gradient(135deg,#D3C6B7 0 14px,#CBBDAD 14px 28px)}
+.ba-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-side .ph{position:relative;width:calc(50% - 40px);font-size:13px;font-weight:700;color:#6b5a4c;text-align:center;line-height:1.35}
+.ba-side .ph small{display:block;font-size:11px;font-weight:600;margin-top:3px;word-break:break-all}
+.ba-side.pre .ph{margin-right:50%}
+.ba-side.posle .ph{margin-left:50%}
+.ba-tag{position:absolute;top:12px;z-index:3;background:var(--ink);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1px;text-transform:uppercase;font-size:15px;padding:4px 14px;border-radius:999px}
+.ba-tag.l{left:12px}.ba-tag.r{right:12px;background:var(--red)}
+.ba-h{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.ba-h i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:var(--red)}
+.ba-h svg{width:24px;height:24px}
+
+footer{background:#2A1A17;color:#F5EFE8;padding:clamp(40px,5vw,64px) clamp(20px,5vw,60px) 28px;font-family:'Poppins',sans-serif}
+.ft-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.1fr;gap:clamp(28px,3vw,48px);align-items:start}
+.ft-col h4{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F5EFE8;margin-bottom:16px}
+.ft-col ul{list-style:none}
+.ft-col li{margin:0 0 10px}
+.ft-col a{color:#F5EFE8;text-decoration:none;font-size:15px;font-weight:600;line-height:1.4;transition:color .2s}
+.ft-col a:hover,.ft-col a:focus-visible{color:#D10000}
+.ft-lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.4px;color:#b9a99c;margin-bottom:1px}
+.ft-logo{display:inline-block;background:var(--cream2);border-radius:16px;padding:12px 18px;margin-bottom:16px}
+.ft-logo img{height:48px;width:auto;display:block}
+.ft-about{font-size:15px;font-weight:600;line-height:1.5;color:#e6dbd0;max-width:320px;margin-bottom:18px}
+.ft-ig{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(245,239,232,.1);color:#F5EFE8;transition:background .2s,color .2s}
+.ft-ig:hover,.ft-ig:focus-visible{background:#D10000;color:#fff}
+.ft-ig svg{width:22px;height:22px;fill:currentColor}
+.ft-rv li{font-size:15px;font-weight:600;line-height:1.4;margin:0 0 10px;color:#e6dbd0}
+.ft-bottom{max-width:1160px;margin:clamp(28px,3vw,40px) auto 0;border-top:1px solid rgba(245,239,232,.18);padding-top:20px;font-size:13px;font-weight:600;color:#b9a99c}
+@media (max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ft-grid{grid-template-columns:1fr}}
+
+/* MOBILNI */
+@media (max-width:900px){
+  :root{--hh:64px}
+  .hd{flex-wrap:nowrap;justify-content:flex-start;padding:0 10px;gap:6px}
+  .burger{display:flex}
+  .logo{height:32px}
+  nav#nav{display:none}
+  .hdright{margin-left:auto;gap:7px}
+  .langsw .lng{padding:6px 9px;font-size:12px}
+  .call{padding:9px 13px;font-size:12px;letter-spacing:.5px;gap:7px}
+  .call svg{width:14px;height:14px}
+  .callwrap{position:static}
+  .callmenu{width:min(320px,calc(100vw - 20px));right:8px}
+  .callmenu::before{right:40px}
+  .ba-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .svc{grid-template-columns:1fr;gap:18px}
+  .svc .svc-img{order:0}
+  .svc-img img{aspect-ratio:16/10}
+}
+/* MOBILNI POPRAVKE 10.12 */
+@media (max-width:900px){
+  html,body{overflow-x:hidden;max-width:100%}
+  @supports (overflow:clip){html,body{overflow-x:clip}}
+  .callmenu{overflow:hidden;max-width:calc(100vw - 16px)}
+  .callgrp .lblrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .callgrp .note{white-space:normal}
+  img,video,iframe{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+<symbol id="lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hd" id="top">
+  <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  <a class="logolink" href="index.html#hero"><img class="logo" src="img/logo_fider.png" alt="Fider Vet"></a>
+  <nav id="nav"><a href="index.html#hero">Početna</a><a class="on" href="index.html#veterinar">Veterinar</a><a href="index.html#sisanje">Nega i šišanje</a><a href="index.html#prodavnica">Prodavnica</a><a href="index.html#kontakt">Kontakt</a></nav>
+  <div class="hdright">
+    <div class="langsw" id="langsw" data-noi18n role="group" aria-label="Jezik">
+      <button class="lng" type="button" data-lang="sr" aria-pressed="true">SR</button>
+      <button class="lng" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="callwrap">
+      <button class="call" type="button" id="callbtn" aria-expanded="false" aria-controls="callmenu"><svg><use href="#phone"/></svg>Pozovite</button>
+      <div class="callmenu" id="callmenu">
+        <div class="callgrp"><div class="lbl">Veterinarska ambulanta</div>
+          <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+          <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a></div>
+        <div class="callgrp"><div class="lblrow"><div class="lbl">Grooming salon</div><span class="note">Obavezno zakazivanje</span></div>
+          <a href="tel:+38163423002">063 423 002</a></div>
+        <div class="callgrp"><div class="lbl">Pet shop</div>
+          <a href="tel:+381694440950">069 444 0950</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-ov" id="drawerOv"></div>
+<nav class="drawer" id="drawer" aria-label="Glavni meni">
+  <a href="index.html#hero">Početna</a>
+  <a class="on" href="index.html#veterinar">Veterinar</a>
+  <a href="index.html#sisanje">Nega i šišanje</a>
+  <a href="index.html#prodavnica">Prodavnica</a>
+  <a href="index.html#kontakt">Kontakt</a>
+</nav>
+
+<section class="sec cr vtop">
+  <div class="wrap">
+    <h1 class="vtitle">Veterinar</h1>
+    <p class="vsub">Stručna i pažljiva briga o zdravlju ljubimaca</p>
+  </div>
+</section>
+
+<section class="sec cr vservices">
+  <div class="wrap">
+
+    <article class="svc">
+      <div class="svc-img"><img src="img/usluge/klinicki.jpg" alt="Klinički pregledi" loading="lazy"></div>
+      <div class="svc-txt">
+        <h2 class="svc-nm">Klinički pregledi</h2>
+        <ul class="svc-list">
+          <li>Opšti pregled</li>
+          <li>Kontrolni pregledi</li>
+          <li>Pregled pre vakcinacije</li>
+          <li>Pregled kože i ušiju</li>
+          <li>Pregled starijih ljubimaca</li>
+        </ul>
+        <div class="pozwrap">
+          <button class="vbtn vbtn-line pozbtn" type="button" aria-expanded="false" aria-haspopup="true"><svg><use href="#phone"/></svg>Pozovite nas</button>
+          <div class="pozmenu">
+            <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+            <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-img"><img src="img/usluge/vakcinacije.jpg" alt="Vakcinacije" loading="lazy"></div>
+      <div class="svc-txt">
+        <h2 class="svc-nm">Vakcinacije</h2>
+        <ul class="svc-list">
+          <li>Vakcinacija štenaca i mačića</li>
+          <li>Godišnja revakcinacija</li>
+          <li>Vakcinacija protiv besnila</li>
+          <li>Izdavanje pasoša za ljubimce</li>
+          <li>Čipovanje</li>
+        </ul>
+        <div class="pozwrap">
+          <button class="vbtn vbtn-line pozbtn" type="button" aria-expanded="false" aria-haspopup="true"><svg><use href="#phone"/></svg>Pozovite nas</button>
+          <div class="pozmenu">
+            <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+            <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-img"><img src="img/usluge/sterilizacije.jpg" alt="Sterilizacije" loading="lazy"></div>
+      <div class="svc-txt">
+        <h2 class="svc-nm">Sterilizacije</h2>
+        <ul class="svc-list">
+          <li>Sterilizacija kuja</li>
+          <li>Sterilizacija mačaka</li>
+          <li>Pregled pre zahvata</li>
+          <li>Kontrola posle zahvata</li>
+          <li>Skidanje konaca</li>
+        </ul>
+        <div class="pozwrap">
+          <button class="vbtn vbtn-line pozbtn" type="button" aria-expanded="false" aria-haspopup="true"><svg><use href="#phone"/></svg>Pozovite nas</button>
+          <div class="pozmenu">
+            <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+            <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-img"><img src="img/usluge/kastracije.jpg" alt="Kastracije" loading="lazy"></div>
+      <div class="svc-txt">
+        <h2 class="svc-nm">Kastracije</h2>
+        <ul class="svc-list">
+          <li>Kastracija pasa</li>
+          <li>Kastracija mačaka</li>
+          <li>Pregled pre zahvata</li>
+          <li>Kontrola posle zahvata</li>
+        </ul>
+        <div class="pozwrap">
+          <button class="vbtn vbtn-line pozbtn" type="button" aria-expanded="false" aria-haspopup="true"><svg><use href="#phone"/></svg>Pozovite nas</button>
+          <div class="pozmenu">
+            <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+            <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-img"><img src="img/usluge/laboratorija.jpg" alt="Laboratorijske analize" loading="lazy"></div>
+      <div class="svc-txt">
+        <h2 class="svc-nm">Laboratorijske analize</h2>
+        <ul class="svc-list">
+          <li>Krvna slika</li>
+          <li>Biohemijske analize</li>
+          <li>Analiza urina</li>
+          <li>Brzi testovi na zarazne bolesti</li>
+          <li>Pregled stolice na parazite</li>
+        </ul>
+        <div class="pozwrap">
+          <button class="vbtn vbtn-line pozbtn" type="button" aria-expanded="false" aria-haspopup="true"><svg><use href="#phone"/></svg>Pozovite nas</button>
+          <div class="pozmenu">
+            <a href="tel:+381628599309"><span class="pn">Darko</span>062 859 9309</a>
+            <a href="tel:+381694230020"><span class="pn">Jelena</span>069 423 0020</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <div class="ft-grid">
+    <div class="ft-col">
+      <a class="ft-logo" href="index.html#hero"><img src="img/logo_fider.png" alt="Fider Vet"></a>
+      <p class="ft-about">Veterinar, nega i šišanje i prodavnica za ljubimce na jednom mestu, u Boru.</p>
+      <a class="ft-ig" href="https://www.instagram.com/fiderpetworld/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.986.01-4.04.059-.976.045-1.505.207-1.858.344-.466.182-.8.398-1.15.748-.35.35-.566.684-.748 1.15-.137.353-.3.882-.344 1.857-.048 1.055-.058 1.37-.058 4.04 0 2.67.01 2.986.058 4.04.045.976.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.059 4.04.059 2.67 0 2.987-.01 4.04-.059.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.684.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.04 0-2.67-.01-2.986-.058-4.04-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 0 0-.748-1.15 3.098 3.098 0 0 0-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.055-.048-1.37-.059-4.041-.059zm0 3.064A5.135 5.135 0 1 1 12 17.136 5.135 5.135 0 0 1 12 6.866zm0 1.802a3.333 3.333 0 1 0 0 6.666 3.333 3.333 0 0 0 0-6.666zm6.538-.231a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+      </a>
+    </div>
+    <div class="ft-col">
+      <h4>Usluge</h4>
+      <ul>
+        <li><a href="index.html#veterinar">Veterinar</a></li>
+        <li><a href="index.html#sisanje">Nega i šišanje</a></li>
+        <li><a href="index.html#prodavnica">Prodavnica</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Pozovite</h4>
+      <ul>
+        <li><a href="tel:+381628599309"><span class="ft-lbl">Veterinar Darko</span>062 859 9309</a></li>
+        <li><a href="tel:+381694230020"><span class="ft-lbl">Veterinar Jelena</span>069 423 0020</a></li>
+        <li><a href="tel:+38163423002"><span class="ft-lbl">Nega i šišanje</span>063 423 002</a></li>
+        <li><a href="tel:+381694440950"><span class="ft-lbl">Prodavnica</span>069 444 0950</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Radno vreme</h4>
+      <ul class="ft-rv">
+        <li>Kralja Petra I 5M, Bor</li>
+        <li>Ponedeljak – Petak: 8–20h</li>
+        <li>Subota: 10–14h</li>
+        <li>Nedelja: 10–12h</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">© 2026 Fider Pet World. Sva prava zadržana.</div>
+</footer>
+
+<script>
+/* ==== Header „Pozovite" padajući meni ==== */
+(function(){
+  var b=document.getElementById('callbtn'),m=document.getElementById('callmenu');
+  if(!b||!m)return;
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!m.contains(e.target)&&e.target!==b)set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  window.addEventListener('scroll',function(){if(m.classList.contains('open'))set(false);},{passive:true});
+})();
+</script>
+<script>
+/* ==== „Pozovite nas" padajući meni (svaka usluga) ==== */
+(function(){
+  var wraps=[].slice.call(document.querySelectorAll('.pozwrap'));
+  if(!wraps.length)return;
+  function closeAll(){wraps.forEach(function(w){var b=w.querySelector('.pozbtn'),m=w.querySelector('.pozmenu');if(m)m.classList.remove('open');if(b)b.setAttribute('aria-expanded','false');});}
+  wraps.forEach(function(w){
+    var b=w.querySelector('.pozbtn'),m=w.querySelector('.pozmenu');
+    if(!b||!m)return;
+    b.addEventListener('click',function(e){e.stopPropagation();var open=m.classList.contains('open');closeAll();if(!open){m.classList.add('open');b.setAttribute('aria-expanded','true');}});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.pozwrap'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  window.addEventListener('scroll',function(){closeAll();},{passive:true});
+})();
+</script>
+<script>
+/* ==== Pre/posle slajderi ==== */
+(function(){
+  document.querySelectorAll('.ba').forEach(function(b){
+    var pre=b.querySelector('.pre'),h=b.querySelector('.ba-h'),drag=false,pos=50;
+    function set(p){pos=Math.max(0,Math.min(100,p));pre.style.clipPath='inset(0 '+(100-pos)+'% 0 0)';h.style.left=pos+'%';b.setAttribute('aria-valuenow',Math.round(pos));}
+    function fromX(x){var r=b.getBoundingClientRect();set((x-r.left)/r.width*100);}
+    b.addEventListener('pointerdown',function(e){drag=true;b.setPointerCapture(e.pointerId);fromX(e.clientX);});
+    b.addEventListener('pointermove',function(e){if(drag)fromX(e.clientX);});
+    ['pointerup','pointercancel'].forEach(function(n){b.addEventListener(n,function(){drag=false;});});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){set(pos-5);e.preventDefault();}
+      if(e.key==='ArrowRight'){set(pos+5);e.preventDefault();}
+    });
+    set(50);
+  });
+})();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>
