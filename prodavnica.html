@@ -180,6 +180,29 @@ footer{background:#2A1A17;color:#F5EFE8;padding:clamp(40px,5vw,64px) var(--side)
 }
 @media (max-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid>li,.pgrid>*{min-width:0}.pgrid img{max-width:100%}}
 @media (max-width:620px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* TELEFON: QR u jednom redu, kartice bez preklapanja */
+@media (max-width:620px){
+  .vlead{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 14px}
+  .vlead .tel{grid-column:1/-1;justify-self:start}
+  .spc{height:150px;padding:12px 12px}
+  .spc .spc-txt{max-width:none;display:block}
+  .spc .spc-lbl{font-size:19px;gap:7px}
+  .spc .spc-lbl svg{width:20px}
+  .spc .spc-sub{position:static;transform:none;display:block;margin-top:10px;max-width:52%;font-size:11px;line-height:1.35}
+  .spc .spc-img{right:4px;height:92px}
+  .spc .spc-img img{height:92px}
+}
+@media (max-width:620px){.spc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.spc .spc-sub{max-width:58%}.spc .spc-lbl svg{height:20px}}
+/* TELEFON: footer u 3 kolone */
+@media (max-width:900px){
+  .ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+  .ft-grid>.ft-col:first-child{grid-column:1/-1}
+  .ft-col h4{font-size:11px;letter-spacing:1.2px;margin-bottom:10px}
+  .ft-col li{margin:0 0 8px}
+  .ft-col a,.ft-rv li{font-size:12.5px;line-height:1.35}
+  .ft-lbl{font-size:10px}
+  .ft-col{min-width:0;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>

@@ -462,6 +462,22 @@ footer{background:#2A1A17;color:#F5EFE8;padding:clamp(40px,5vw,64px) var(--side)
   .card .nm{font-size:13.5px;line-height:1.15;text-align:center}
   .card .go{display:none}
 }
+/* TELEFON: bez pomeranja glava, hero tacno ekran */
+@media (max-width:900px){
+  .pets .vid,.pets .still{display:none!important}
+  .pets .base{opacity:1!important}
+  @supports (height:100dvh){.hero{height:calc(100dvh - var(--hh))}}
+}
+/* TELEFON: footer u 3 kolone */
+@media (max-width:900px){
+  .ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+  .ft-grid>.ft-col:first-child{grid-column:1/-1}
+  .ft-col h4{font-size:11px;letter-spacing:1.2px;margin-bottom:10px}
+  .ft-col li{margin:0 0 8px}
+  .ft-col a,.ft-rv li{font-size:12.5px;line-height:1.35}
+  .ft-lbl{font-size:10px}
+  .ft-col{min-width:0;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -839,6 +855,7 @@ var RADNO_VREME = {
      Na touch/reduced-motion statične webp slike sa kratkim prelivanjem. */
   var wrap=document.getElementById('pets');
   if(!wrap)return;
+  if(window.matchMedia&&window.matchMedia('(max-width:900px)').matches)return;
   var videosF={},videosB={},stills={},allVids=[];
   wrap.querySelectorAll('video.vf').forEach(function(v){videosF[v.dataset.look]=v;allVids.push(v);});
   wrap.querySelectorAll('video.vb').forEach(function(v){videosB[v.dataset.look]=v;allVids.push(v);});
