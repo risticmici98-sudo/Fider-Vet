@@ -440,6 +440,28 @@ footer{background:#2A1A17;color:#F5EFE8;padding:clamp(40px,5vw,64px) var(--side)
 }
 @media (max-width:900px){.pmcard .pnm{display:block;-webkit-line-clamp:unset;overflow:visible;min-height:0;font-size:12.5px}.pmcard .pimg{padding:12px}}
 @media (max-width:1000px){.pmini{grid-template-columns:repeat(2,minmax(0,1fr))}.pmini>li,.pmcard{min-width:0}.pmcard .pimg{width:100%;max-height:200px}.pmcard .pimg img{max-width:100%;max-height:100%;min-width:0}.prow,.pcolL{min-width:0}}
+/* HERO TELEFON: tacno jedan ekran sa 3 kartice */
+@media (max-width:900px){
+  .hero{height:calc(100svh - var(--hh));min-height:0;overflow:hidden}
+  .main{display:flex;flex-direction:column;height:100%}
+  .left{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:16px 18px 0}
+  .title{font-size:clamp(26px,min(8.4vw,5.2svh),40px);line-height:1.02}
+  .info{margin-top:8px;gap:6px}
+  .addr{font-size:clamp(13px,1.9svh,16px);letter-spacing:1px}
+  .addr svg{width:20px;height:20px}
+  .status{padding:5px 14px 5px 11px;font-size:13px;gap:8px}
+  .status .dot{width:10px;height:10px}
+  .hcalls{gap:clamp(5px,1svh,9px)}
+  .hcall{width:190px;padding:clamp(7px,1.25svh,11px) 18px;font-size:15px;gap:10px}
+  .hcall svg{width:16px;height:16px}
+  .pets{flex:1 1 0;min-height:90px;height:auto;width:100%;max-width:460px;aspect-ratio:auto;margin:6px auto 0}
+  .pets img,.pets video{object-fit:contain;object-position:center bottom}
+  .right{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 12px;height:auto}
+  .card{flex-direction:column;align-items:stretch;gap:5px;padding:6px 6px 8px;border-radius:16px;min-height:0;max-height:none}
+  .card .th{width:100%;height:clamp(52px,9svh,86px);aspect-ratio:auto;max-height:none;border-radius:11px}
+  .card .nm{font-size:13.5px;line-height:1.15;text-align:center}
+  .card .go{display:none}
+}
 </style>
 </head>
 <body>
